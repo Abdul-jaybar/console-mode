@@ -1,6 +1,6 @@
-# Console Mode
+# Open Source Console Mode for PC
 
-Use your PS5 DualSense controller to run your whole Windows PC, console style.
+Literally turns your PC into a console. Use your PS5 DualSense controller to run your whole Windows PC, console style.
 
 - **Touchpad = trackpad.** Slide to move the cursor, press the pad to left-click, press with two fingers to right-click, slide two fingers to scroll.
 - **Tap Options = quick menu** (PS works too). A panel slides in from the right over whatever you're doing: home, keyboard, a volume slider, mute, game mode, switch apps, close the app, lock, and hold-to-confirm sleep, restart and turn off.
