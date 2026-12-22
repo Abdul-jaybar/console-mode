@@ -1,20 +1,50 @@
 # Open Source Console Mode for PC
 
-Literally turns your PC into a console. Use your PS5 DualSense controller to run your whole Windows PC, console style.
+**Literally turns your PC into a console.** Pick up your PS5 DualSense controller and run your whole Windows PC from the couch: a console-style home screen for your games and apps, a slide-in menu, live animated themes, an on-screen keyboard and a touchpad mouse.
 
-- **Touchpad = trackpad.** Slide to move the cursor, press the pad to left-click, press with two fingers to right-click, slide two fingers to scroll.
-- **Tap Options = quick menu** (PS works too). A panel slides in from the right over whatever you're doing: home, keyboard, a volume slider, mute, game mode, switch apps, close the app, lock, and hold-to-confirm sleep, restart and turn off.
-- **Hold Options = home screen** (or hold PS). A full-screen home screen with a sidebar (Games, Apps, Controls) with your games and apps, using their real cover art and icons, plus quick controls, with smooth animations and soft sounds.
-  It finds Steam and Epic games, games from other launchers in your Start menu (Valorant, Minecraft and so on), the launchers themselves, and every app in your Start menu, Microsoft Store apps included. Discord, Spotify, browsers and other common apps come first.
-- **Feel and sound.** A startup chime and animation, soft sounds for every move, haptic clicks in the controller, a light bar that pulses with the menus, and a light click in L2/R2 while the home screen is open.
-- **Live themes.** 12 moving backgrounds drawn live by the app: Christmas (falling snow, twinkling string lights, jingle bells), Aurora, Blossom, Autumn, Fireflies, Deep sea, Nebula, Neon rain, Sunset drive, Ember, Moonlit fog and the plain Midnight look. **Seasonal** (the default) picks one for the time of year, so December is Christmas. The light bar on the controller matches the theme.
-- **Logos everywhere.** Each app's and game's own logo from its official site (Discord, Spotify, Valorant, League of Legends, Fortnite, Minecraft and about 100 more), Epic games' real covers from Epic's own catalog on your PC, and the full-size logos Microsoft Store apps ship with.
-- **Opens like a console.** Apps you start from the home screen open full screen with no window frame, so the desktop and taskbar stay out of sight. Websites like Netflix and YouTube open as their own full-screen app window with no tabs or address bar (in Edge or Chrome). A Starting screen shows until the app is up. Hold Options to come back to home; Circle there takes you back to the app. Apps still run as their own Windows programs, just shown full screen. Set `"console_launch": false` under `"look"` to open them normally.
-- **Pop-up keyboard.** Press Triangle, or just select a text box (it pops up by itself in most apps).
+![Home screen with the Christmas theme](docs/screenshots/home.jpg)
 
-The look, icons and sounds are original (no Sony logos, sounds or artwork).
+Created and designed by **Noaman Khan**, built with Claude. Free and open source under the MIT license.
 
-Created and designed by **Noaman Khan**, built with Claude.
+## Features
+
+### A home screen for everything
+Hold **Options** to open the home screen. Your games sit in a row with their real cover art (Steam, Epic and games from other launchers like Valorant or Minecraft), your apps have their own tab with their official logos, and the sidebar switches between Games, Apps and Controls. Every move has a soft sound and a little click in the controller.
+
+![Apps tab with the Aurora theme](docs/screenshots/apps.jpg)
+
+### 12 live themes
+The background is drawn live by the app, so it moves: falling snow and twinkling string lights for Christmas, northern lights, cherry blossom petals, autumn leaves, fireflies, deep sea light rays, a nebula, neon rain, a sunset grid, glowing embers and moonlit fog. **Seasonal** (the default) picks one for the time of year. Left and right try each theme live, and the controller's light bar changes colour to match.
+
+![Theme picker](docs/screenshots/themes.jpg)
+
+![All 12 themes](docs/screenshots/all-themes.jpg)
+
+### Quick menu, anywhere
+Tap **Options** (or PS) over any app or game for the quick menu: home, keyboard, volume, mute, game mode, theme, switch apps, settings, lock, and hold-to-confirm sleep, restart and turn off.
+
+![Quick menu](docs/screenshots/quick-menu.jpg)
+
+### Real settings
+Change everything with the controller: theme, full-screen apps, brand logos, sounds, vibration, light bar, touchpad, stick and scroll speeds, natural scrolling, the pop-up keyboard, game mode and starting with Windows. Changes save as you go.
+
+![Settings](docs/screenshots/settings.jpg)
+
+### Opens like a console
+Apps you start from the home screen open full screen with no window frame, and websites like Netflix and YouTube open as their own full-screen window with no browser bar. A Starting screen shows until the app is ready. Apps still run as normal Windows programs underneath, just shown full screen.
+
+![Starting an app](docs/screenshots/starting.jpg)
+
+### Type with the controller
+Press **Triangle**, or just select a text box and the keyboard pops up by itself in most apps.
+
+![On-screen keyboard](docs/screenshots/keyboard.jpg)
+
+### And the rest
+- **Touchpad = trackpad.** Slide to move the cursor, press to left-click, press with two fingers to right-click, slide two fingers to scroll.
+- **Game mode.** Games get the controller to themselves; it turns on by itself when you start a game.
+- **Logos everywhere.** Official logos for about 100 apps and games, Epic's own covers, and the big logos Microsoft Store apps ship with. Drop your own picture in a folder to use it for any tile.
+- **Original look and sound.** No Sony logos, sounds or artwork. The screenshots use made-up game names.
 
 ## Install it (Windows 10 or 11)
 
