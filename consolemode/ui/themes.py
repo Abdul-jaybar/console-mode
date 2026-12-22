@@ -236,7 +236,7 @@ class Christmas(Scene):
     key, name, blurb = "christmas", "Christmas", "Live snow, twinkling lights"
     accent = QColor(255, 92, 92)
     light = "#ff3b3b"
-    art_alpha = 0.22
+    art_alpha = 0.12
     particles = False
     live = True
 
@@ -340,7 +340,7 @@ class Aurora(Scene):
     key, name, blurb = "aurora", "Aurora", "Northern lights over the mountains"
     accent = QColor(80, 240, 190)
     light = "#2bf0b0"
-    art_alpha = 0.22
+    art_alpha = 0.12
     particles = False
     live = True
 
@@ -402,7 +402,7 @@ class Sakura(Scene):
     key, name, blurb = "sakura", "Blossom", "Falling petals at dusk"
     accent = QColor(255, 150, 190)
     light = "#ff7ab0"
-    art_alpha = 0.22
+    art_alpha = 0.12
     particles = False
     live = True
 
@@ -490,7 +490,7 @@ class Autumn(Scene):
     key, name, blurb = "autumn", "Autumn", "Tumbling leaves in golden light"
     accent = QColor(255, 160, 70)
     light = "#ff8a1e"
-    art_alpha = 0.22
+    art_alpha = 0.12
     particles = False
     live = True
 
@@ -571,7 +571,7 @@ class Fireflies(Scene):
     key, name, blurb = "fireflies", "Fireflies", "A quiet forest at night"
     accent = QColor(210, 255, 120)
     light = "#b6ff3b"
-    art_alpha = 0.22
+    art_alpha = 0.12
     particles = False
     live = True
 
@@ -624,7 +624,7 @@ class DeepSea(Scene):
     key, name, blurb = "deepsea", "Deep sea", "Light rays and rising bubbles"
     accent = QColor(70, 200, 255)
     light = "#1fb6ff"
-    art_alpha = 0.22
+    art_alpha = 0.12
     particles = False
     live = True
 
@@ -705,7 +705,7 @@ class Nebula(Scene):
     key, name, blurb = "nebula", "Nebula", "Drifting through deep space"
     accent = QColor(190, 120, 255)
     light = "#9b5cff"
-    art_alpha = 0.25
+    art_alpha = 0.14
     particles = False
     live = True
 
@@ -783,7 +783,7 @@ class NeonRain(Scene):
     key, name, blurb = "neonrain", "Neon rain", "A rainy city at night"
     accent = QColor(255, 70, 200)
     light = "#ff2bd6"
-    art_alpha = 0.22
+    art_alpha = 0.12
     particles = False
     live = True
 
@@ -876,7 +876,7 @@ class Synthwave(Scene):
     key, name, blurb = "synthwave", "Sunset drive", "A glowing grid toward the sun"
     accent = QColor(255, 90, 180)
     light = "#ff3d9a"
-    art_alpha = 0.2
+    art_alpha = 0.12
     particles = False
     live = True
 
@@ -933,7 +933,7 @@ class Ember(Scene):
     key, name, blurb = "ember", "Ember", "Slow glowing shapes and sparks"
     accent = QColor(255, 120, 60)
     light = "#ff5a1e"
-    art_alpha = 0.25
+    art_alpha = 0.14
     particles = False
     live = True
 
@@ -979,7 +979,7 @@ class Spooky(Scene):
     key, name, blurb = "spooky", "Moonlit fog", "Big moon, drifting fog"
     accent = QColor(140, 255, 200)
     light = "#7cffc4"
-    art_alpha = 0.2
+    art_alpha = 0.12
     particles = False
     live = True
 
