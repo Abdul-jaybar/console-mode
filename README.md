@@ -124,3 +124,7 @@ Steam's **Big Picture mode** already lets a controller drive a launcher and desk
 - `consolemode/` the app (Python). `ui/launcher.py` is the home screen, `ui/keyboard.py` the keyboard, `mapper.py` the controller-to-mouse logic, 
 - `tests/` checks for the logic (`python -m pytest tests`).
 - `%APPDATA%\ConsoleMode\` your settings, sounds and log.
+
+## License
+
+MIT. See LICENSE. Copyright (c) 2026 Noaman Khan.
