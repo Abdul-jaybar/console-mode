@@ -14,6 +14,8 @@ Use your PS5 DualSense controller to run your whole Windows PC, console style.
 
 The look, icons and sounds are original (no Sony logos, sounds or artwork).
 
+Created and designed by **Noaman Khan**, built with Claude.
+
 ## Install it (Windows 10 or 11)
 
 Nothing else to download: the package comes with everything it needs inside.
