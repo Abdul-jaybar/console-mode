@@ -1,0 +1,4 @@
+PySide6>=6.6
+pygame-ce>=2.4
+uiautomation>=2.0.18
+pycaw>=20240316
