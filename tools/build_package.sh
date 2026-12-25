@@ -48,7 +48,7 @@ cp "$SRC/PCStation.pyw" "$SRC/LICENSE" "$SRC/requirements.txt" "$A/"
 cp -r "$SRC/pcstation" "$SRC/assets" "$A/"
 mkdir -p "$A/tools"; cp "$SRC/tools/make_shortcuts.ps1" "$A/tools/"
 find "$A" -name "__pycache__" -prune -exec rm -rf {} +
-cp -r "$SRC/licenses" "$ROOT/files/licenses"; cp -r "$SRC/licenses" "$ROOT/licenses"
+cp -r "$SRC/licenses" "$ROOT/files/licenses"; cp -r "$SRC/licenses" "$ROOT/licenses"; cp "$SRC/LICENSE" "$ROOT/LICENSE"; cp "$SRC/LICENSE" "$ROOT/files/LICENSE"
 sed "s/VERSION/$VER/" "$SRC/tools/package/install.bat" | sed 's/$/\r/' > "$ROOT/Install PCStation.bat"
 sed 's/$/\r/' "$SRC/tools/package/uninstall.bat" > "$ROOT/Uninstall PCStation.bat"
 sed "s/VERSION/$VER/" "$SRC/tools/package/README.txt" | sed 's/$/\r/' > "$ROOT/README.txt"
