@@ -237,7 +237,7 @@ def caret_visible() -> bool:
     return bool(info.hwndCaret)
 
 
-def single_instance(name: str = "ConsoleModeSingleInstance") -> bool:
+def single_instance(name: str = "PCStationSingleInstance") -> bool:
     """Returns False if another copy is already running."""
     if not IS_WIN:
         return True
@@ -299,14 +299,14 @@ RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 
 
 def startup_command() -> str:
-    if getattr(sys, "frozen", False):   # the installed Console Mode.exe
+    if getattr(sys, "frozen", False):   # the installed PCStation.exe
         return f'"{sys.executable}" --background'
     exe = sys.executable
     if exe.lower().endswith("python.exe"):
         cand = exe[:-10] + "pythonw.exe"
         if os.path.exists(cand):
             exe = cand
-    script = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ConsoleMode.pyw")
+    script = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "PCStation.pyw")
     return f'"{exe}" "{script}" --background'
 
 
@@ -316,10 +316,15 @@ def get_start_at_login() -> bool:
     import winreg
     try:
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as k:
-            winreg.QueryValueEx(k, "ConsoleMode")
-            return True
+            for name in ("PCStation", "ConsoleMode"):   # the second is the app's name before 1.6
+                try:
+                    winreg.QueryValueEx(k, name)
+                    return True
+                except OSError:
+                    pass
     except OSError:
-        return False
+        pass
+    return False
 
 
 def set_start_at_login(on: bool) -> None:
@@ -328,10 +333,10 @@ def set_start_at_login(on: bool) -> None:
     import winreg
     with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY, 0, winreg.KEY_SET_VALUE) as k:
         if on:
-            winreg.SetValueEx(k, "ConsoleMode", 0, winreg.REG_SZ, startup_command())
-        else:
+            winreg.SetValueEx(k, "PCStation", 0, winreg.REG_SZ, startup_command())
+        for name in ("ConsoleMode",) if on else ("PCStation", "ConsoleMode"):
             try:
-                winreg.DeleteValue(k, "ConsoleMode")
+                winreg.DeleteValue(k, name)
             except OSError:
                 pass
 
@@ -756,20 +761,20 @@ def open_web_app(url: str) -> bool:
 
 
 def stop_old_copies() -> int:
-    """Closes copies of Console Mode left running from an older version
+    """Closes copies of PCStation (or Console Mode, its old name) left running from an older version
     (including the first version, which ran as a Python script). Returns how many."""
     if not IS_WIN:
         return 0
     me = os.getpid()
     ps = ("$me=%d; Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -ne $me -and ("
-          "($_.Name -eq 'Console Mode.exe') -or ($_.Name -match '^pythonw?\\.exe$' -and $_.CommandLine -match 'ConsoleMode|consolemode')"
+          "($_.Name -in 'PCStation.exe','Console Mode.exe') -or ($_.Name -match '^pythonw?\\.exe$' -and $_.CommandLine -match 'PCStation|ConsoleMode')"
           ") } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue; $_.ProcessId }") % me
     try:
         out = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps],
                              capture_output=True, text=True, timeout=20, creationflags=0x08000000).stdout
         n = len([x for x in out.split() if x.strip().isdigit()])
         if n:
-            log.info("Closed %d older copies of Console Mode", n)
+            log.info("Closed %d older copies of PCStation", n)
         return n
     except (OSError, subprocess.SubprocessError):
         return 0

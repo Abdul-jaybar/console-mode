@@ -1,8 +1,8 @@
 @echo off
 cd /d "%~dp0"
 if not exist ".venv\Scripts\pythonw.exe" (
-  echo First run: setting up Console Mode...
+  echo First run: setting up PCStation...
   call setup.bat auto
   if errorlevel 1 exit /b 1
 )
-start "" ".venv\Scripts\pythonw.exe" "ConsoleMode.pyw" %*
+start "" ".venv\Scripts\pythonw.exe" "PCStation.pyw" %*

@@ -49,7 +49,7 @@ class LearnWindow(QWidget):
     def __init__(self, app):
         super().__init__()
         self.app = app
-        self.setWindowTitle("Console Mode · Remote setup")
+        self.setWindowTitle("PCStation · Remote setup")
         self.setStyleSheet(STYLE)
         self.resize(980, 640)
         self.session: LearnSession | None = None

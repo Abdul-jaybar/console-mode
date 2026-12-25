@@ -3,7 +3,7 @@
 - Games: looks the name up in the Steam store (works for most PC games, even
   ones you got elsewhere) and saves the tall cover and wide background.
 - Web apps (YouTube, Netflix…): saves the site's own app icon.
-Everything is cached in %APPDATA%\\ConsoleMode\\art, so each lookup happens once.
+Everything is cached in %APPDATA%\\PCStation\\art, so each lookup happens once.
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ import urllib.request
 from pathlib import Path
 
 log = logging.getLogger(__name__)
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ConsoleMode/1.0"
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) PCStation/1.0"
 TIMEOUT = 8
 
 
@@ -274,7 +274,7 @@ def epic_art(finder: "ArtFinder", catalog: dict, cid: str) -> dict:
 
 # ------------------------------------------------------- your own pictures
 def user_logo(folder: Path, name: str) -> str | None:
-    """A picture you put in %APPDATA%\\ConsoleMode\\logos named like the app
+    """A picture you put in %APPDATA%\\PCStation\\logos named like the app
     (for example 'Discord.png') always wins."""
     want = _norm(name)
     try:

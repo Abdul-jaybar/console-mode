@@ -4,11 +4,11 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from consolemode import config as C  # noqa: E402
-from consolemode.actions import Actions, ButtonEngine, Output  # noqa: E402
-from consolemode.games import parse_acf, parse_library_folders, scan_epic, scan_steam, scan_start_menu  # noqa: E402
-from consolemode.mapper import DesktopMapper  # noqa: E402
-from consolemode.remote import LearnSession, make_signature, match  # noqa: E402
+from pcstation import config as C  # noqa: E402
+from pcstation.actions import Actions, ButtonEngine, Output  # noqa: E402
+from pcstation.games import parse_acf, parse_library_folders, scan_epic, scan_steam, scan_start_menu  # noqa: E402
+from pcstation.mapper import DesktopMapper  # noqa: E402
+from pcstation.remote import LearnSession, make_signature, match  # noqa: E402
 
 
 class FakeOut(Output):
@@ -179,7 +179,7 @@ class FakeRemote:
 
 
 def test_learn_session_flow(monkeypatch):
-    import consolemode.remote as R
+    import pcstation.remote as R
     t = [0.0]
     monkeypatch.setattr(R.time, "monotonic", lambda: t[0])
     rem = FakeRemote()
@@ -257,7 +257,7 @@ def test_config_merge_keeps_defaults(tmp_path):
 
 
 def test_game_detection_and_app_order(tmp_path, monkeypatch):
-    import consolemode.games as G
+    import pcstation.games as G
     sm = tmp_path / "Programs"
     (sm / "Riot Games").mkdir(parents=True)
     (sm / "Riot Games" / "VALORANT.lnk").write_bytes("C:\\Riot Games\\Riot Client\\RiotClientServices.exe".encode("utf-16-le"))
@@ -277,7 +277,7 @@ def test_game_detection_and_app_order(tmp_path, monkeypatch):
 
 
 def test_art_finder_parses_steam_and_site(tmp_path, monkeypatch):
-    import consolemode.art as A
+    import pcstation.art as A
     png = b"\x89PNG\r\n\x1a\n" + b"0" * 400
     calls = []
 
@@ -328,7 +328,7 @@ def test_themes_render_and_seasonal():
     from datetime import date
     from PySide6.QtWidgets import QApplication
     from PySide6.QtGui import QImage, QPainter
-    from consolemode.ui import themes as TH
+    from pcstation.ui import themes as TH
     QApplication.instance() or QApplication([])
     assert TH.seasonal(date(2026, 12, 21)) == "christmas" and TH.seasonal(date(2026, 10, 5)) == "spooky"
     assert TH.get("seasonal").key in TH.BY_KEY and TH.get("nope").key == "midnight"
@@ -341,7 +341,7 @@ def test_themes_render_and_seasonal():
 
 def test_theme_picker_moves_and_keeps_original():
     from PySide6.QtWidgets import QApplication
-    from consolemode.ui.launcher import LauncherView
+    from pcstation.ui.launcher import LauncherView
     QApplication.instance() or QApplication([])
     v = LauncherView()
     v.open_picker("aurora")
@@ -356,7 +356,7 @@ def test_theme_picker_moves_and_keeps_original():
 
 def test_logo_sources(tmp_path):
     import base64
-    from consolemode import art
+    from pcstation import art
     assert art.brand_site("VALORANT") == "playvalorant.com"
     assert art.brand_site("Call of Duty®: Black Ops 6") == "callofduty.com"
     assert art.brand_site("Some Unknown Tool") is None
@@ -382,3 +382,23 @@ def test_options_opens_menu_and_respects_game_mode():
     assert hooks.log == []
     m.button("options", True); clock.t += 0.7; m.tick(0.01); m.button("options", False)
     assert hooks.log == ["quick"]
+
+
+def test_settings_come_over_from_console_mode(tmp_path, monkeypatch):
+    """The app was called Console Mode before 1.6; its settings must survive the new name."""
+    monkeypatch.setenv("APPDATA", str(tmp_path))
+    old = tmp_path / "ConsoleMode"
+    (old / "logos").mkdir(parents=True)
+    (old / "logos" / "Discord.png").write_bytes(b"x")
+    (old / "config.json").write_text(json.dumps({"config_version": C.CONFIG_VERSION, "look": {"theme": "aurora"}}))
+    assert C.load()["look"]["theme"] == "aurora"
+    new = tmp_path / "PCStation"
+    assert (new / "logos" / "Discord.png").exists() and (old / "config.json").exists()
+    C.update("look", "theme", "ember")
+    assert C.load()["look"]["theme"] == "ember"          # copied once, never over newer changes
+    assert json.loads((old / "config.json").read_text())["look"]["theme"] == "aurora"
+
+
+def test_new_install_starts_clean(tmp_path, monkeypatch):
+    monkeypatch.setenv("APPDATA", str(tmp_path))
+    assert C.load()["look"]["theme"] == "seasonal" and (tmp_path / "PCStation" / "config.json").exists()

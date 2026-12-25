@@ -60,7 +60,7 @@ def paint_splash(p: QPainter, w: float, h: float, t: float, u: float = 1.0) -> N
     p.setOpacity(a * tt)
     p.setPen(T.TEXT)
     p.setFont(T.font(30 * u, 300, lerp(14, 4, tt) * u))
-    p.drawText(QRectF(0, cy + 70 * u, w, 44 * u), Qt.AlignCenter, "CONSOLE MODE")
+    p.drawText(QRectF(0, cy + 70 * u, w, 44 * u), Qt.AlignCenter, "PCSTATION")
     p.setOpacity(a * ease_out_cubic(clamp((t - 1.1) / 0.6)))
     p.setPen(T.TEXT_DIM)
     p.setFont(T.font(14 * u, 500, 0.5 * u))

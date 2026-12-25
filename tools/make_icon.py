@@ -1,4 +1,4 @@
-"""Draws the Console Mode app icon and saves assets/app.ico (16 to 256 px) and app.png."""
+"""Draws the PCStation app icon and saves assets/app.ico (16 to 256 px) and app.png."""
 import os
 import struct
 import sys

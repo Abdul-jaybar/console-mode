@@ -304,7 +304,7 @@ def _custom(entries, kind) -> list[Item]:
 
 def collect(cfg: dict) -> tuple[list[Item], list[Item]]:
     lc = cfg["launcher"]
-    hidden = {h.lower() for h in lc.get("hidden", [])} | {"console mode", "uninstall console mode"}
+    hidden = {h.lower() for h in lc.get("hidden", [])} | {"pcstation", "uninstall pcstation", "console mode", "uninstall console mode"}
     games = _custom(lc.get("games"), "game")
     apps = _custom(lc.get("apps"), "app")
     try:

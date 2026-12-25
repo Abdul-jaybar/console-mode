@@ -786,7 +786,7 @@ class LauncherView:
             p.drawText(QPointF(self.left(u), y + 5 * u), self.status)
         elif self.version:
             p.setFont(T.font(13 * u, 500)); p.setPen(T.TEXT_FAINT)
-            p.drawText(QPointF(self.left(u), y + 5 * u), f"Console Mode {self.version}")
+            p.drawText(QPointF(self.left(u), y + 5 * u), f"PCStation {self.version}")
         back = self.back_label or "Back"
         hints = ([("cross", "Choose"), ("circle", "Back")] if self.focus == "rail"
                  else [("cross", "Open"), ("circle", back), ("L1", ""), ("R1", "Switch"), ("≡", "Menu")])
@@ -1146,7 +1146,7 @@ def make_launcher(use_gl: bool = True):
             self.view = LauncherView()
             # a normal top-level window, so the home screen shows in the taskbar like any app
             self.setWindowFlags(Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Window)
-            self.setWindowTitle("Console Mode")
+            self.setWindowTitle("PCStation")
             self.setAttribute(Qt.WA_OpaquePaintEvent, True)
             self.setCursor(Qt.BlankCursor)
             self._last = time.perf_counter()

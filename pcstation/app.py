@@ -1,4 +1,4 @@
-"""Console Mode: ties the controller, the remote and the overlays together."""
+"""PCStation: ties the controller, the remote and the overlays together."""
 from __future__ import annotations
 
 import logging
@@ -274,7 +274,7 @@ class ConsoleApp(QObject):
         flag = C.config_dir() / f"welcome-{__version__}"
         if flag.exists():
             return False
-        self.launcher.view.show_notice(f"Welcome to Console Mode {__version__}", [
+        self.launcher.view.show_notice(f"Welcome to PCStation {__version__}", [
             "Tap Options for the menu, hold Options for this home screen.",
             "Themes and Settings are in the menu and under Controls.",
             "Apps open full screen. Hold Options to come back here.",
@@ -287,7 +287,7 @@ class ConsoleApp(QObject):
         return True
 
     def _check_steam(self):
-        """Steam's own controller support can fight with Console Mode; explain once."""
+        """Steam's own controller support can fight with PCStation; explain once."""
         if self._welcome():
             if not self.launcher.isVisible():
                 self.open_launcher()
@@ -298,7 +298,7 @@ class ConsoleApp(QObject):
         log.info("Steam is running; showing the Steam Input tip")
         self.launcher.view.show_notice("Steam is open", [
             "Steam's controller support can move the cursor and take the PS button",
-            "at the same time as Console Mode. To stop that, in Steam:",
+            "at the same time as PCStation. To stop that, in Steam:",
             "1. Open Steam > Settings > Controller.",
             "2. Turn off Steam Input for PlayStation controllers.",
             "3. Turn off Guide Button Focuses Steam.",
@@ -468,7 +468,7 @@ class ConsoleApp(QObject):
             Entry("sleep", "Sleep", "moon", "hold", sub="Hold ✕"),
             Entry("restart", "Restart", "restart", "hold", sub="Hold ✕"),
             Entry("shutdown", "Turn off", "power", "hold", sub="Hold ✕"),
-            Entry("quit", "Quit Console Mode", "exit", sub="Closes the app completely"),
+            Entry("quit", "Quit PCStation", "exit", sub="Closes the app completely"),
         ]
 
     def _quick_button(self, name, down):
@@ -623,7 +623,7 @@ class ConsoleApp(QObject):
             A("Start with Windows", "grid", "startup", "On" if startup else "Off", "Turn off" if startup else "Turn on"),
             A("Lock", "lock", "lock", "Lock the PC", "Lock"),
             A("Sleep", "moon", "sleep", "Hold ✕ to put the PC to sleep", "Hold to sleep", hold=True),
-            A("Quit Console Mode", "exit", "quit", "Closes the app completely", "Quit"),
+            A("Quit PCStation", "exit", "quit", "Closes the app completely", "Quit"),
         ]
 
     def _run_item(self, item: Item):
@@ -659,7 +659,7 @@ class ConsoleApp(QObject):
 
     def _watch_launch(self, item):
         """Waits for the app's window, then shows it full screen with no frame,
-        so it looks like it opened inside Console Mode."""
+        so it looks like it opened inside PCStation."""
         self._lw = {"item": item, "before": set(winapi.top_windows()), "t0": time.monotonic(),
                     "limit": 40.0 if item.kind == "game" else 15.0, "found": None, "seen": 0}
         if not hasattr(self, "_lw_timer"):
@@ -984,7 +984,7 @@ class ConsoleApp(QObject):
     def open_settings(self, from_quick=False):
         qv = self.quick.view
         self._settings_from_quick = from_quick
-        qv.title, qv.subtitle = "Settings", f"Console Mode {__version__}  ·  changes save as you go"
+        qv.title, qv.subtitle = "Settings", f"PCStation {__version__}  ·  changes save as you go"
         qv.set_entries(self._settings_entries())
         qv.sel = 0
         qv.hy.snap(0)
@@ -1201,13 +1201,13 @@ class ConsoleApp(QObject):
             p.end()
             icon = QIcon(pm)
         self.tray = QSystemTrayIcon(icon)
-        self.tray.setToolTip(f"Console Mode {__version__} is open · right-click to quit")
+        self.tray.setToolTip(f"PCStation {__version__} is open · right-click to quit")
         m = QMenu()
         for label, fn in (("Open home", self.open_launcher), ("Quick menu", self.toggle_quickmenu),
                           ("On-screen keyboard", self.toggle_keyboard),
                           ("Game mode on / off", self.toggle_pause),
                           ("Edit settings", lambda: winapi.open_target(str(C.config_path()))),
-                          ("Open log", lambda: winapi.open_target(str(C.config_dir() / "console-mode.log")))):
+                          ("Open log", lambda: winapi.open_target(str(C.config_dir() / "pcstation.log")))):
             act = QAction(label, m); act.triggered.connect(fn); m.addAction(act)
         start = QAction("Start with Windows", m)
         start.setCheckable(True)
@@ -1242,11 +1242,11 @@ def _asset(name: str) -> str | None:
 
 
 def _set_app_id():
-    """So Windows groups the taskbar button under Console Mode's own icon."""
+    """So Windows groups the taskbar button under PCStation's own icon."""
     if winapi.IS_WIN:
         try:
             import ctypes
-            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("ConsoleMode.App")
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("PCStation.App")
         except Exception:
             pass
 
@@ -1261,7 +1261,7 @@ def setup_logging():
     fmt = logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s")
     root = logging.getLogger()
     root.setLevel(logging.INFO)
-    fh = RotatingFileHandler(C.config_dir() / "console-mode.log", maxBytes=1_000_000, backupCount=2, encoding="utf-8")
+    fh = RotatingFileHandler(C.config_dir() / "pcstation.log", maxBytes=1_000_000, backupCount=2, encoding="utf-8")
     fh.setFormatter(fmt)
     root.addHandler(fh)
     if sys.stderr and "pythonw" not in (sys.executable or "").lower():
@@ -1271,12 +1271,18 @@ def setup_logging():
 
 
 def _send_to_running(argv) -> bool:
-    """If this same version of Console Mode is already running, hand it this
+    """If this same version of PCStation is already running, hand it this
     command and return True. An older copy still running (which would keep
     showing the old version) is closed so this one can take over."""
+    # before 1.6 the app was called Console Mode and answered to that name
+    _replace_running("ConsoleMode", argv)
+    return _replace_running("PCStation", argv)
+
+
+def _replace_running(server: str, argv) -> bool:
     from PySide6.QtNetwork import QLocalSocket
     sock = QLocalSocket()
-    sock.connectToServer("ConsoleMode")
+    sock.connectToServer(server)
     if not sock.waitForConnected(300):
         return False
     sock.write(f"hello {__version__} {' '.join(argv) or '--launcher'}".encode())
@@ -1287,13 +1293,13 @@ def _send_to_running(argv) -> bool:
     sock.disconnectFromServer()
     if reply.strip() == f"v {__version__}":
         return True
-    log.info("An older Console Mode is running (%s); replacing it", reply.strip() or "no answer")
+    log.info("An older copy is running (%s); replacing it", reply.strip() or "no answer")
     if not reply:
         winapi.stop_old_copies()      # versions before 1.4 can't be asked to quit
     import time as _t
     for _ in range(30):               # wait until the old copy has let go
         probe = QLocalSocket()
-        probe.connectToServer("ConsoleMode")
+        probe.connectToServer(server)
         if not probe.waitForConnected(100):
             break
         probe.disconnectFromServer()
@@ -1305,9 +1311,9 @@ def _send_to_running(argv) -> bool:
 
 def _listen(app: "ConsoleApp"):
     from PySide6.QtNetwork import QLocalServer
-    QLocalServer.removeServer("ConsoleMode")
+    QLocalServer.removeServer("PCStation")
     server = QLocalServer(app)
-    server.listen("ConsoleMode")
+    server.listen("PCStation")
 
     def on_conn():
         c = server.nextPendingConnection()
@@ -1327,7 +1333,7 @@ def _listen(app: "ConsoleApp"):
             elif "--launcher" in cmd:
                 app.open_launcher()   # opening the app again brings the home screen back
             else:
-                app.toast("Console Mode is already open")
+                app.toast("PCStation is already open")
         c.readyRead.connect(read)
     server.newConnection.connect(on_conn)
     app._server = server
@@ -1348,12 +1354,12 @@ def main(argv=None):
         log.info("Already running; passed on %s", argv)
         return 0
     qapp.setQuitOnLastWindowClosed(False)
-    qapp.setApplicationName("Console Mode")
+    qapp.setApplicationName("PCStation")
     icon_path = _asset("app.ico")
     if icon_path:
         qapp.setWindowIcon(QIcon(icon_path))
     _set_app_id()
-    log.info("Console Mode %s starting", __version__)
+    log.info("PCStation %s starting", __version__)
     app = ConsoleApp(qapp, background="--background" in argv)
     _listen(app)
     return qapp.exec()

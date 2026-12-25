@@ -1,6 +1,6 @@
-"""Settings for Console Mode.
+"""Settings for PCStation.
 
-The settings live in %APPDATA%\\ConsoleMode\\config.json. Anything missing from
+The settings live in %APPDATA%\\PCStation\\config.json. Anything missing from
 that file falls back to DEFAULTS below, so the file only needs the lines you
 want to change. Remote buttons you teach the app are kept separately in
 learned.json in the same folder.
@@ -11,11 +11,13 @@ import copy
 import json
 import logging
 import os
+import shutil
 from pathlib import Path
 
 log = logging.getLogger(__name__)
 
-APP_NAME = "ConsoleMode"
+APP_NAME = "PCStation"
+OLD_APP_NAME = "ConsoleMode"   # the app's name before version 1.6
 
 # Action strings (see README "Actions" for the full list):
 #   mouse:left|right|middle      key:<name>        keys:ctrl+shift+tab
@@ -123,8 +125,30 @@ DEFAULTS: dict = {
 def config_dir() -> Path:
     base = os.environ.get("APPDATA") or str(Path.home() / ".config")
     d = Path(base) / APP_NAME
-    d.mkdir(parents=True, exist_ok=True)
+    if not d.exists():
+        d.mkdir(parents=True, exist_ok=True)
+        bring_old_settings(Path(base) / OLD_APP_NAME, d)
     return d
+
+
+def bring_old_settings(old: Path, new: Path) -> list[str]:
+    """The app was called Console Mode before 1.6. Copy its settings over the
+    first time PCStation runs, and leave the old folder as it was. Art and
+    sounds are left out, because the app makes those again by itself."""
+    done = []
+    for name in ("config.json", "learned.json", "steam-tip-shown", "logos"):
+        src = old / name
+        try:
+            if src.is_dir():
+                shutil.copytree(src, new / name, dirs_exist_ok=True)
+            elif src.is_file():
+                shutil.copy2(src, new / name)
+            else:
+                continue
+            done.append(name)
+        except OSError as e:
+            log.error("Could not bring over %s: %s", src, e)
+    return done
 
 
 def config_path() -> Path:
